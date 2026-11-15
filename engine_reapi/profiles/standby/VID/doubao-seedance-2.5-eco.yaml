@@ -1,0 +1,14 @@
+platform: reapi
+media_type: video
+endpoint: "doubao-seedance-2.5-eco"
+description: "Seedance 2.5 Economy (reAPI)"
+parameters:
+  generate_audio: true
+  size: "16:9"
+  duration: 5
+  resolution: "720p"
+  output_format: "mp4"
+  watermark: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

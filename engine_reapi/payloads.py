@@ -1,0 +1,166 @@
+"""Request-body construction — pure functions, no I/O.
+
+Split out of ``engine.py`` so the mapping from (profile, catalogue entry, input
+file) to a provider request is testable on its own.
+
+The rules, all of them learned from a provider rejecting a payload:
+
+* a profile parameter the endpoint does not declare is dropped **with a visible
+  warning** — the provider's per-field message is easy to miss in a batch;
+* an unset value (``""``, nothing, an empty list) is omitted, never sent: an
+  empty ``negative_prompt`` is a different request from no negative prompt;
+* media goes where reAPI's reference puts it: the primary pictures as
+  ``image_with_roles`` first/last frame, declared slots as ``image_urls``,
+  ``video_urls``, ``audio_urls``; more than a start and end picture refuses.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from .catalog import NON_PAYLOAD_KEYS, PROMPT_KEY, EndpointSpec
+from .datatypes import EngineError, InputFile
+
+_TRUE = {"true", "yes", "1", "on"}
+_FALSE = {"false", "no", "0", "off"}
+
+
+def compose_prompt(profile: dict, item: InputFile) -> str:
+    """``prompt_prefix`` + the file's prompt + ``prompt_suffix``, trimmed."""
+    prefix = profile.get("prompt_prefix", "") or ""
+    suffix = profile.get("prompt_suffix", "") or ""
+    return f"{prefix}{item.prompt}{suffix}".strip()
+
+
+def build_input(
+    profile: dict,
+    spec: EndpointSpec,
+    params: dict,
+    prompt: str,
+    item: InputFile,
+) -> tuple[dict, list[str]]:
+    """Build the provider's request body for one input file.
+
+    Returns the body and any advisory warnings. Raises ``EngineError`` only for
+    a request that cannot be made honestly (media where the model takes none,
+    two URLs where one is allowed).
+    """
+    warnings: list[str] = []
+    payload: dict[str, Any] = {}
+
+    for key, value in params.items():
+        if key in NON_PAYLOAD_KEYS or key == PROMPT_KEY:
+            continue
+        if is_unset(value):
+            continue
+        if spec.known and not spec.declares(key):
+            warnings.append(
+                f"{spec.model} does not declare '{key}' — dropped "
+                f"(the provider would reject it)"
+            )
+            continue
+        payload[key] = encode_param(key, value, spec)
+
+    if prompt and not spec.prompt_never:
+        payload[PROMPT_KEY] = prompt
+
+    _add_media(payload, profile, spec, item)
+    _add_duration(payload, profile, spec, item, warnings)
+    return payload, warnings
+
+
+def is_unset(value: Any) -> bool:
+    """True for a value that means "not set" rather than a real input."""
+    if value is None:
+        return True
+    if isinstance(value, str) and not value.strip():
+        return True
+    if isinstance(value, (list, dict, tuple)) and not value:
+        return True
+    return False
+
+
+def encode_param(key: str, value: Any, spec: EndpointSpec) -> Any:
+    """Coerce one scalar parameter to the type its catalogue entry declares."""
+    if spec.is_list_param(key) and isinstance(value, str):
+        return [part.strip() for part in value.split(",") if part.strip()]
+    param_type = spec.param_type(key)
+    if param_type == "integer":
+        return _to_int(value)
+    if param_type == "number":
+        return _to_float(value)
+    if param_type == "boolean":
+        return _to_bool(value)
+    if param_type == "text" and not isinstance(value, str):
+        return str(value)
+    return value
+
+
+#: The declared slots a Video Generator fills, and the reAPI field each goes to.
+_SLOT_FIELDS = {
+    "reference_images": "image_urls",
+    "reference_videos": "video_urls",
+    "reference_audios": "audio_urls",
+}
+
+
+def _add_media(payload: dict, profile: dict, spec: EndpointSpec, item: InputFile) -> None:
+    urls = list(item.reference_urls)
+    if len(urls) > 2:
+        raise EngineError(
+            f"{spec.model} takes a start and an end picture; {item.path.name} carries {len(urls)} links"
+        )
+    if urls:
+        roles = ("first_frame", "last_frame")
+        payload["image_with_roles"] = [{"url": u, "role": r} for u, r in zip(urls, roles)]
+    for slot, slot_urls in (item.references or {}).items():
+        if slot_urls:
+            payload[_SLOT_FIELDS.get(slot, slot)] = list(slot_urls)
+
+
+def _add_duration(
+    payload: dict, profile: dict, spec: EndpointSpec, item: InputFile, warnings: list[str]
+) -> None:
+    duration = item.metadata.get("duration")
+    if duration is None:
+        return
+    key = str(profile.get("duration_param_name") or spec.duration_param_name or "duration_seconds")
+    if spec.known and not spec.declares(key):
+        warnings.append(
+            f"{spec.model} takes no '{key}' input — the output keeps the source length"
+        )
+        return
+    payload[key] = encode_param(key, duration, spec)
+
+
+def _to_int(value: Any) -> Any:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, int):
+        return value
+    try:
+        return int(str(value).strip())
+    except (TypeError, ValueError):
+        return value
+
+
+def _to_float(value: Any) -> Any:
+    if isinstance(value, bool):
+        return value
+    try:
+        return float(str(value).strip())
+    except (TypeError, ValueError):
+        return value
+
+
+def _to_bool(value: Any) -> Any:
+    if isinstance(value, bool):
+        return value
+    token = str(value).strip().lower()
+    if token in _TRUE:
+        return True
+    if token in _FALSE:
+        return False
+    return value
