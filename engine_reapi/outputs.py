@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import os
 import base64
+import struct
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
@@ -60,6 +61,23 @@ def sniff_extension(data: bytes, media_type: str) -> str:
     if _looks_like_text(data):
         return ".txt"
     return DEFAULT_EXTENSIONS.get(media_type, ".png")
+
+
+def trim_mp4(data: bytes) -> bytes:
+    """Cut bytes after the last whole top-level box.
+
+    A stamp appended to an MP4 walks its boxes, so a stray tail from a CDN
+    would make every later read of the clip fail.
+    """
+    if data[4:8] != b"ftyp":
+        return data
+    offset = 0
+    while offset + 8 <= len(data):
+        size = struct.unpack(">I", data[offset:offset + 4])[0]
+        if size < 8 or offset + size > len(data):
+            break
+        offset += size
+    return data[:offset] if offset else data
 
 
 def _looks_like_text(data: bytes) -> bool:
@@ -110,7 +128,7 @@ def save_results(
         staged = dest_dir / f".{base}{ext}.part"
         final = dest_dir / f"{base}{ext}"
         with open(staged, "wb") as handle:
-            handle.write(data)
+            handle.write(trim_mp4(data))
             handle.flush()
             os.fsync(handle.fileno())
         staged.replace(final)
@@ -159,7 +177,7 @@ def save_assets(
         staged = dest_dir / f".{base}{ext}.part"
         final = dest_dir / f"{base}{ext}"
         with open(staged, "wb") as handle:
-            handle.write(data)
+            handle.write(trim_mp4(data))
             handle.flush()
             os.fsync(handle.fileno())
         staged.replace(final)

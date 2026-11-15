@@ -88,3 +88,10 @@ def test_a_failed_task_and_a_refused_request_name_reapis_reason(tmp_path, monkey
     out, _ = run("doubao-seedance-2.5-eco", {"resolution": "480p"}, item(tmp_path), tmp_path,
                  monkeypatch, Refuses())
     assert "480p" in out[0].error_msg
+
+
+def test_trim_mp4_drops_bytes_after_the_last_box():
+    import struct
+    from engine_reapi.outputs import trim_mp4
+    box = struct.pack(">I", 12) + b"ftyp" + b"isom"
+    assert trim_mp4(box + b"/media/x.mp4") == box
