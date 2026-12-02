@@ -90,6 +90,15 @@ def test_a_failed_task_and_a_refused_request_name_reapis_reason(tmp_path, monkey
     assert "480p" in out[0].error_msg
 
 
+def test_a_reference_that_cannot_be_downloaded_fails_only_its_take(tmp_path, monkeypatch):
+    msg = "Failed to download image url https://x.invalid/r.png: 403 Forbidden, the resource is not allowed"
+    out, _ = run("doubao-seedance-2.5-face", {}, item(tmp_path), tmp_path, monkeypatch, Fake(fail=msg))
+    assert "could not download" in out[0].error_msg and "reference" in out[0].error_msg
+    from engine_reapi.transport import classify_error
+    assert classify_error(ProviderError(400, "failed to download the image from u, http status 403 Forbidden")) == "other"
+    assert classify_error(ProviderError(403, "forbidden")) == "fatal"
+
+
 def test_trim_mp4_drops_bytes_after_the_last_box():
     import struct
     from engine_reapi.outputs import trim_mp4

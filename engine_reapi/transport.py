@@ -90,6 +90,14 @@ def error_message(payload: dict) -> str:
     return ""
 
 
+def is_reference_download_failure(exc: Exception) -> bool:
+    """reAPI could not fetch a take's reference picture: that take's problem, not the account's."""
+    if getattr(exc, "status", None) in FATAL_STATUSES:
+        return False
+    text = str(exc).lower()
+    return "download" in text and "image" in text
+
+
 def classify_error(exc: Exception) -> str:
     """``"fatal"``, ``"retryable"`` or ``"other"``.
 
@@ -99,6 +107,8 @@ def classify_error(exc: Exception) -> str:
     status = getattr(exc, "status", None) or getattr(exc, "status_code", None)
     if status in FATAL_STATUSES:
         return "fatal"
+    if is_reference_download_failure(exc):
+        return "other"
     text = str(exc).lower()
     if any(token in text for token in FATAL_TOKENS):
         return "fatal"
