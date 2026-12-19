@@ -1,6 +1,6 @@
 # engine-reapi
 
-The reAPI engine for the Helmer Video, Draft Video and Final Video Generators: ByteDance Seedance 2.5 through
+The reAPI engine for the host app's Video, Draft Video and Final Video Generators: ByteDance Seedance 2.5 through
 [reAPI](https://reapi.ai) (`https://reapi.ai/api/v1`, Bearer key in `REAPI_API_KEY`).
 
 Three models, one TOML each under `engine_reapi/endpoints/VID-Models/`: `doubao-seedance-2.5-face`,
