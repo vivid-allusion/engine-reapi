@@ -3,25 +3,36 @@
 Every wire call the Engine makes goes through this module, so retry hints, the
 provider's error envelope and error classification live in one place.
 
-Standard library only: the skeleton carries no third-party runtime dependency,
-so a new engine can be adopted without adding a package to the fleet.
+Standard library plus certifi: certifi is the one third-party dependency. A
+fresh Windows certificate store lacks roots certifi has, so plain urllib fails
+with CERTIFICATE_VERIFY_FAILED.
 """
 
 from __future__ import annotations
 
 import json
 import random
+import ssl
 import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
 from urllib.parse import urlencode
 
+import certifi
+
 DEFAULT_BASE_URL = "https://reapi.ai/api/v1"
 DEFAULT_TIMEOUT = 600.0
 DOWNLOAD_TIMEOUT = 300.0
 RETRY_AFTER_CAP = 300.0
 USER_AGENT = "helmer-engine/0.1"
+
+
+def _ssl_context() -> ssl.SSLContext:
+    return ssl.create_default_context(cafile=certifi.where())
+
+
+_SSL_CONTEXT = _ssl_context()
 
 _MAX_ERROR_CHARS = 600
 
@@ -198,7 +209,7 @@ class Client:
 
     def _send(self, request) -> dict:
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with urllib.request.urlopen(request, timeout=self.timeout, context=_SSL_CONTEXT) as response:
                 body = response.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as exc:
             raise self._http_error(exc) from None
@@ -220,7 +231,7 @@ class Client:
         """
         request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT) as response:
+            with urllib.request.urlopen(request, timeout=DOWNLOAD_TIMEOUT, context=_SSL_CONTEXT) as response:
                 return response.read()
         except urllib.error.HTTPError as exc:
             raise ProviderError(exc.code, f"Download failed ({exc.code}) for {url}") from None
