@@ -25,7 +25,7 @@ DEFAULT_BASE_URL = "https://reapi.ai/api/v1"
 DEFAULT_TIMEOUT = 600.0
 DOWNLOAD_TIMEOUT = 300.0
 RETRY_AFTER_CAP = 300.0
-USER_AGENT = "helmer-engine/0.1"
+USER_AGENT = "engine-reapi/0.1"
 
 
 def _ssl_context() -> ssl.SSLContext:
