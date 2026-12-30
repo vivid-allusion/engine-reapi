@@ -156,7 +156,9 @@ def _put(payload: dict, spec: EndpointSpec, item: InputFile, key: str, urls: lis
             f"{spec.model} cannot take a start picture together with reference pictures; "
             f"{item.path.name} has both"
         )
-    if key in _OBJECT_FIELDS:
+    if key == "image_with_roles":
+        payload[key] = [{"url": u, "role": "reference_image"} for u in urls]
+    elif key in _OBJECT_FIELDS:
         payload[key] = [{"url": u} for u in urls]
     elif not key.endswith(("_url", "_frame", "_frame_image")):
         payload[key] = list(urls)

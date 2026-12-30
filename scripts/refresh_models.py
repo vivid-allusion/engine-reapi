@@ -41,7 +41,15 @@ PROSE_CHOICES = {
 _LONE_PICTURE_APART = {
     "start": "image_urls", "start_with_end": "first_frame_image", "end": "last_frame_image",
 }
+# A bare image_urls picture can be taken as the opening frame here, so references carry a role.
+_ROLE_REFERENCES = {"reference_images": "image_with_roles"}
 FILES = {
+    **dict.fromkeys((
+        "kling-4-0", "wan3.0-video", "viduq4-preview", "gemini-omni-1-2",
+        "doubao-seedance-2.0-face", "doubao-seedance-2.0-eco", "seedance-2.0-pr",
+        "doubao-seedance-2.0-eco-mini", "seedance-2.0-mini-pr",
+    ), _ROLE_REFERENCES),
+    "flux-3-video": {"end": "image_urls"},
     "pixverse-v6": _LONE_PICTURE_APART,
     "veo3.1-fast": _LONE_PICTURE_APART,
     "veo3.1-quality": _LONE_PICTURE_APART,

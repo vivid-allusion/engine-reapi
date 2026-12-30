@@ -16,6 +16,7 @@ duration_param_name = "duration"
 reference_images = "image_urls"
 reference_videos = "video_url"
 start = "image_urls"
+end = "image_urls"
 
 [params.reference_images]
 label = "Reference images"

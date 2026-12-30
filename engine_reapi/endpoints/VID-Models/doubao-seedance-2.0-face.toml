@@ -13,7 +13,7 @@ slots = ["reference_images", "reference_videos", "reference_audios"]
 duration_param_name = "duration"
 
 [general.files]
-reference_images = "image_urls"
+reference_images = "image_with_roles"
 reference_videos = "video_urls"
 reference_audios = "audio_urls"
 start = "image_with_roles"
