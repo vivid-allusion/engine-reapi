@@ -129,3 +129,33 @@ def test_trim_mp4_drops_bytes_after_the_last_box():
     from engine_reapi.outputs import trim_mp4
     box = struct.pack(">I", 12) + b"ftyp" + b"isom"
     assert trim_mp4(box + b"/media/x.mp4") == box
+
+
+class ImageFake(Fake):
+    def request_json(self, method, path, payload=None, *, headers=None, params=None):
+        if method == "POST":
+            assert path == "images/generations"
+            self.posts.append(payload)
+            return {"id": "task_1", "status": "processing"}
+        return {"id": "task_1", "status": "completed", "output": {"image_urls": ["https://cdn.invalid/a.png"]}}
+
+    def download(self, url):
+        return b"\x89PNG\r\n\x1a\nimage"
+
+
+def test_an_image_model_sends_its_pictures_mode_and_nested_fields(tmp_path, monkeypatch):
+    def sent(model, params, urls=()):
+        out, fake = run(model, params, item(tmp_path, reference_urls=list(urls)), tmp_path, monkeypatch, ImageFake())
+        assert out[0].status == "ok" and out[0].path.suffix == ".png"
+        return fake.posts[0]
+
+    assert sent("flux-3.1-image", {"mode": "fast"}, ["a.png", "b.png"]) == {
+        "model": "flux-3.1-image", "mode": "fast", "prompt": "a fox", "image_urls": ["a.png", "b.png"]}
+    assert sent("minimax-h3-image", {}, ["a.png"])["images"] == ["a.png"]
+    assert sent("qwen-image-2", {}, ["a.png"])["image_url"] == "a.png"
+    body = sent("doubao-seedream-5-5", {"optimize_prompt_options.mode": "standard",
+                                        "layer_decomposition_options.max_images": "30"}, ["a.png"])
+    assert body["optimize_prompt_options"] == {"mode": "standard"} and body["image"] == ["a.png"]
+    assert body["layer_decomposition_options"] == {"max_images": 30}
+    assert sent("mj-v7", {"speed": "turbo"}) == {
+        "model": "mj-v7", "model_params": {"speed": "turbo"}, "prompt": "a fox"}

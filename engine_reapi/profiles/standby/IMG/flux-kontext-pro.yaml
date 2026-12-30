@@ -1,0 +1,11 @@
+platform: reapi
+media_type: image
+endpoint: "flux-kontext-pro"
+description: "FLUX Kontext Pro (reAPI)"
+parameters:
+  size: "1:1"
+  output_format: "png"
+  safety_tolerance: 0
+  prompt_upsampling: false
+prompt_prefix: ""
+prompt_suffix: ""

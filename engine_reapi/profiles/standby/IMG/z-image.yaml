@@ -1,0 +1,9 @@
+platform: reapi
+media_type: image
+endpoint: "z-image"
+description: "Z-Image (reAPI)"
+parameters:
+  aspect_ratio: "3:4"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

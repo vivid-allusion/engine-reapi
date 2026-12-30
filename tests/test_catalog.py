@@ -8,7 +8,7 @@ from engine_reapi.catalog import load_catalog  # noqa: E402
 
 
 def test_the_models_are_async_and_only_face_and_pr_draft():
-    specs = {s.model: s for s in load_catalog().specs()}
+    specs = {s.model: s for s in load_catalog().specs() if s.category == "VID"}
     seedance = {"doubao-seedance-2.5-face", "doubao-seedance-2.5-eco", "seedance-2.5-pr"}
     others = set("""
 enhance-video-1.0 flux-3-video flux-3.1-video gemini-omni gemini-omni-1-1 gemini-omni-1-2 grok-imagine-1.0-video
@@ -30,6 +30,18 @@ wan3.0-video wan3.0-video-prime
         assert spec.mode == "async"
         assert "Seedance 2.5" in spec.label
         assert spec.draft_mode == (not model.endswith("eco"))
+
+
+def test_every_image_model_is_an_async_img_entry_with_its_own_label():
+    specs = [s for s in load_catalog().specs() if s.category == "IMG"]
+    assert len(specs) == 64
+    assert all(s.mode == "async" and s.kind == "image" and s.label.endswith(" (reAPI)") for s in specs)
+    assert len({s.label for s in specs}) == len(specs)
+    models = {s.model: s for s in specs}
+    assert "mj-v7-variation" not in models and "midjourney-video" not in models
+    assert set(models["mj-v7"].params) == {"speed"} and models["mj-v7"].payload_style == "model_params"
+    assert models["flux-3.1-image"].params["mode"]["default"] == "quality"
+    assert "mode" not in models["gpt-image-2"].params and "index" not in models["midjourney-v9"].params
 
 
 def test_identity():

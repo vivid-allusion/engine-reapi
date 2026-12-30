@@ -1,0 +1,10 @@
+platform: reapi
+media_type: image
+endpoint: "kling-image-4-0-long-image"
+description: "Kling Image 4.0 Long Image (reAPI)"
+parameters:
+  length: "medium"
+  resolution: "1k"
+  watermark: false
+prompt_prefix: ""
+prompt_suffix: ""

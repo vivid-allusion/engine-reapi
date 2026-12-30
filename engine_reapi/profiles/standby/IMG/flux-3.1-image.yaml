@@ -1,0 +1,14 @@
+platform: reapi
+media_type: image
+endpoint: "flux-3.1-image"
+description: "FLUX 3.1 Image (reAPI)"
+parameters:
+  mode: "quality"
+  resolution: "1MP"
+  aspect_ratio: "auto"
+  grounding: "off"
+  output_format: "jpeg"
+  safety_tolerance: 2
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

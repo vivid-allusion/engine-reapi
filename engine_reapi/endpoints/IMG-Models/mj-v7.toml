@@ -1,0 +1,23 @@
+id = "mj-v7"
+label = "Midjourney V7 (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "mj-v7"
+mode = "async"
+payload_style = "model_params"
+description = "Midjourney V7 through reAPI."
+
+[general]
+kind = "image"
+prompt = "optional"
+image_url_param = "image_urls"
+
+[params.speed]
+label = "Speed"
+type = "select"
+default = "fast"
+options = [
+  { value = "draft", label = "draft" },
+  { value = "fast", label = "fast" },
+  { value = "turbo", label = "turbo" },
+]

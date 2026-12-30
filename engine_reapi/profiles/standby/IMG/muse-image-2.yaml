@@ -1,0 +1,9 @@
+platform: reapi
+media_type: image
+endpoint: "muse-image-2"
+description: "Muse Image 2 (reAPI)"
+parameters:
+  resolution: "1K"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

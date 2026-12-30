@@ -1,0 +1,11 @@
+platform: reapi
+media_type: image
+endpoint: "midjourney"
+description: "Midjourney V8 (reAPI)"
+parameters:
+  size: "16:9"
+  version: "8.2"
+  speed: "relax"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

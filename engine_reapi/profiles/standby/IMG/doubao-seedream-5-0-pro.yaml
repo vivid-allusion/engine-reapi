@@ -1,0 +1,14 @@
+platform: reapi
+media_type: image
+endpoint: "doubao-seedream-5-0-pro"
+description: "Seedream 5.0 Pro (reAPI)"
+parameters:
+  size: "1K"
+  aspect_ratio: "1:1"
+  layer_decomposition: false
+  background: "opaque"
+  output_format: "jpeg"
+  optimize_prompt_options.mode: "standard"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

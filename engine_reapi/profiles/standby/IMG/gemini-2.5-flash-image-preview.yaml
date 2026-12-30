@@ -1,0 +1,9 @@
+platform: reapi
+media_type: image
+endpoint: "gemini-2.5-flash-image-preview"
+description: "Gemini 2.5 Flash Image Preview (reAPI)"
+parameters:
+  size: "1:1"
+  resolution: "1k"
+prompt_prefix: ""
+prompt_suffix: ""

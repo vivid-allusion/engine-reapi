@@ -1,0 +1,11 @@
+platform: reapi
+media_type: image
+endpoint: "mai-image-2.6"
+description: "MAI Image 2.6 (reAPI)"
+parameters:
+  size: "1:1"
+  resolution: "1K"
+  auto_aspect_ratio: false
+  web_grounding: false
+prompt_prefix: ""
+prompt_suffix: ""

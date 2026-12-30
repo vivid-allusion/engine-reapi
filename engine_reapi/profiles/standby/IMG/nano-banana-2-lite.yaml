@@ -1,0 +1,8 @@
+platform: reapi
+media_type: image
+endpoint: "nano-banana-2-lite"
+description: "Nano Banana 2 Lite (reAPI)"
+parameters:
+  aspect_ratio: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

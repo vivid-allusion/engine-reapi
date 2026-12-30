@@ -1,0 +1,12 @@
+platform: reapi
+media_type: image
+endpoint: "kling-image-4-0"
+description: "Kling Image 4.0 (reAPI)"
+parameters:
+  resolution: "2k"
+  aspect_ratio: "auto"
+  n: 1
+  series_amount: 4
+  watermark: false
+prompt_prefix: ""
+prompt_suffix: ""

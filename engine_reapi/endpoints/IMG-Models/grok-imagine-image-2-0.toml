@@ -1,0 +1,73 @@
+id = "grok-imagine-image-2-0"
+label = "Grok Imagine Image 2.0 (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "grok-imagine-image-2-0"
+mode = "async"
+description = "Grok Imagine Image 2.0 through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 12
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "quality"
+options = [
+  { value = "quality", label = "quality" },
+  { value = "1k", label = "1k" },
+  { value = "2k", label = "2k" },
+]
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "9:19.5", label = "9:19.5" },
+  { value = "19.5:9", label = "19.5:9" },
+  { value = "9:20", label = "9:20" },
+  { value = "20:9", label = "20:9" },
+  { value = "1:2", label = "1:2" },
+  { value = "2:1", label = "2:1" },
+  { value = "auto", label = "auto" },
+]
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "medium"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+]

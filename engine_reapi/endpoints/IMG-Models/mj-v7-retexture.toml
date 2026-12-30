@@ -1,0 +1,22 @@
+id = "mj-v7-retexture"
+label = "Midjourney V7 Retexture (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "mj-v7-retexture"
+mode = "async"
+payload_style = "model_params"
+description = "Midjourney V7 Retexture through reAPI."
+
+[general]
+kind = "image"
+prompt = "optional"
+image_url_param = "image_urls"
+
+[params.speed]
+label = "Speed"
+type = "select"
+default = "fast"
+options = [
+  { value = "fast", label = "fast" },
+  { value = "turbo", label = "turbo" },
+]

@@ -1,0 +1,77 @@
+id = "flux-2-pro"
+label = "FLUX.2 Pro (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "flux-2-pro"
+mode = "async"
+description = "FLUX.2 Pro through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "2MP"
+options = [
+  { value = "1MP", label = "1MP" },
+  { value = "2MP", label = "2MP" },
+  { value = "3MP", label = "3MP" },
+  { value = "4MP", label = "4MP" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "21:9", label = "21:9" },
+  { value = "9:21", label = "9:21" },
+]
+
+[params.width]
+label = "Width"
+type = "integer"
+min = 64
+
+[params.height]
+label = "Height"
+type = "integer"
+min = 64
+
+[params.safety_tolerance]
+label = "Safety Tolerance"
+type = "integer"
+default = 0
+min = 0
+max = 5
+
+[params.prompt_upsampling]
+label = "Prompt Upsampling"
+type = "boolean"
+default = false
+
+[params.seed]
+label = "Seed"
+type = "integer"
+
+[params.steps]
+label = "Steps"
+type = "integer"
+min = 1
+max = 50
+
+[params.guidance]
+label = "Guidance"
+type = "number"
+min = 1.5
+max = 10

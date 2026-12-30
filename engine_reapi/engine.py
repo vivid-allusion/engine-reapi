@@ -29,6 +29,7 @@ DEFAULT_POLL_INTERVAL = 2.0
 DEFAULT_TASK_TIMEOUT = 3600.0
 
 VIDEO_SUBMIT_PATH = "videos/generations"
+IMAGE_SUBMIT_PATH = "images/generations"
 VIDEO_STATUS_PATH = "tasks/{id}"
 DRAFT_LIFETIME = 7 * 86400
 
@@ -233,7 +234,8 @@ class Engine:
         """Return the assets and the finished task; ``ctx`` learns the stage and id."""
         ctx["stage"] = "creating the task"
         request = self._make_request(prefix)
-        job = tasks.submit(request, VIDEO_SUBMIT_PATH, {"model": spec.model, **payload},
+        path = IMAGE_SUBMIT_PATH if spec.kind == "image" else VIDEO_SUBMIT_PATH
+        job = tasks.submit(request, path, {"model": spec.model, **payload},
                            emit=self._emit, prefix=prefix)
         ctx.update(stage="waiting for the task", generation_id=job["id"])
         record = tasks.await_task(

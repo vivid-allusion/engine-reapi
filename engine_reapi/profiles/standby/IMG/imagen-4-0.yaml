@@ -1,0 +1,8 @@
+platform: reapi
+media_type: image
+endpoint: "imagen-4-0"
+description: "Imagen 4.0 (reAPI)"
+parameters:
+  size: "16:9"
+prompt_prefix: ""
+prompt_suffix: ""

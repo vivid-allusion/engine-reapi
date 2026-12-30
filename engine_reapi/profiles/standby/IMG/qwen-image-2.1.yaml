@@ -1,0 +1,13 @@
+platform: reapi
+media_type: image
+endpoint: "qwen-image-2.1"
+description: "Qwen Image 2.1 (reAPI)"
+parameters:
+  aspect_ratio: "1:1"
+  resolution: "1K"
+  background: "opaque"
+  output_format: "png"
+  enhance_prompt: true
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

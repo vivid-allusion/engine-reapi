@@ -1,0 +1,80 @@
+id = "doubao-seedream-5-5"
+label = "Seedream 5.5 (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "doubao-seedream-5-5"
+mode = "async"
+description = "Seedream 5.5 through reAPI."
+
+[general]
+kind = "image"
+prompt = "optional"
+image_url_param = "image"
+
+[params.size]
+label = "Size"
+type = "select"
+default = "2K"
+options = [
+  { value = "2K", label = "2K" },
+  { value = "1.5K", label = "1.5K" },
+  { value = "1K", label = "1K" },
+  { value = "2880x2880", label = "2880x2880" },
+  { value = "3840x2160", label = "3840x2160" },
+  { value = "2160x3840", label = "2160x3840" },
+  { value = "auto", label = "auto" },
+]
+
+[params.layer_decomposition]
+label = "Layer Decomposition"
+type = "boolean"
+default = false
+
+[params."layer_decomposition_options.max_images"]
+label = "Layer Decomposition Options.Max Images"
+type = "integer"
+default = 30
+min = 2
+max = 100
+
+[params."layer_decomposition_options.text_recognition"]
+label = "Layer Decomposition Options.Text Recognition"
+type = "boolean"
+default = false
+
+[params.background]
+label = "Background"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "opaque", label = "opaque" },
+  { value = "transparent", label = "transparent" },
+]
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "png"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+]
+
+[params."optimize_prompt_options.mode"]
+label = "Optimize Prompt Options.Mode"
+type = "select"
+default = "standard"
+options = [
+  { value = "standard", label = "standard" },
+]
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false
+
+[params.content_filter]
+label = "Content Filter"
+type = "boolean"
+default = true

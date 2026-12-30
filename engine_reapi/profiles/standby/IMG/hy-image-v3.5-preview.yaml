@@ -1,0 +1,10 @@
+platform: reapi
+media_type: image
+endpoint: "hy-image-v3.5-preview"
+description: "HY Image 3.5 Preview (reAPI)"
+parameters:
+  size: "auto"
+  resolution: "1K"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

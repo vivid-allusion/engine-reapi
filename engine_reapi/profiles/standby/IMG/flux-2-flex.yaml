@@ -1,0 +1,10 @@
+platform: reapi
+media_type: image
+endpoint: "flux-2-flex"
+description: "FLUX.2 Flex (reAPI)"
+parameters:
+  aspect_ratio: "1:1"
+  resolution: "1K"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

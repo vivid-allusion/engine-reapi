@@ -1,0 +1,10 @@
+platform: reapi
+media_type: image
+endpoint: "z-image-pro"
+description: "Z-Image Pro (reAPI)"
+parameters:
+  width: 1024
+  height: 1024
+  prompt_extend: false
+prompt_prefix: ""
+prompt_suffix: ""

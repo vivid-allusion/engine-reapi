@@ -1,0 +1,36 @@
+id = "z-image-pro"
+label = "Z-Image Pro (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "z-image-pro"
+mode = "async"
+description = "Z-Image Pro through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.width]
+label = "Width"
+type = "integer"
+default = 1024
+min = 256
+max = 2560
+
+[params.height]
+label = "Height"
+type = "integer"
+default = 1024
+min = 256
+max = 2560
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false

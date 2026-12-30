@@ -1,0 +1,12 @@
+platform: reapi
+media_type: image
+endpoint: "midjourney-v9"
+description: "Midjourney V9 (reAPI)"
+parameters:
+  size: "16:9"
+  hd: false
+  thinking: false
+  speed: "fast"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

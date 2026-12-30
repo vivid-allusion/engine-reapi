@@ -1,0 +1,82 @@
+id = "flux-3-image"
+label = "FLUX 3 Image (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "flux-3-image"
+mode = "async"
+description = "FLUX 3 Image through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1k"
+options = [
+  { value = "768sq", label = "768sq" },
+  { value = "1k", label = "1k" },
+  { value = "1.5k", label = "1.5k" },
+  { value = "2k", label = "2k" },
+  { value = "4k", label = "4k" },
+]
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "2:1", label = "2:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "3:2", label = "3:2" },
+  { value = "7:5", label = "7:5" },
+  { value = "4:3", label = "4:3" },
+  { value = "5:4", label = "5:4" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:5", label = "4:5" },
+  { value = "3:4", label = "3:4" },
+  { value = "5:7", label = "5:7" },
+  { value = "2:3", label = "2:3" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:2", label = "1:2" },
+  { value = "9:21", label = "9:21" },
+]
+
+[params.grounding]
+label = "Grounding"
+type = "boolean"
+default = true
+
+[params.safety_tolerance]
+label = "Safety Tolerance"
+type = "integer"
+default = 1
+min = 0
+max = 1
+
+[params.size]
+label = "Size"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21x9", label = "21x9" },
+  { value = "2x1", label = "2x1" },
+  { value = "16x9", label = "16x9" },
+  { value = "3x2", label = "3x2" },
+  { value = "7x5", label = "7x5" },
+  { value = "4x3", label = "4x3" },
+  { value = "5x4", label = "5x4" },
+  { value = "1x1", label = "1x1" },
+  { value = "4x5", label = "4x5" },
+  { value = "3x4", label = "3x4" },
+  { value = "5x7", label = "5x7" },
+  { value = "2x3", label = "2x3" },
+  { value = "9x16", label = "9x16" },
+  { value = "1x2", label = "1x2" },
+  { value = "9x21", label = "9x21" },
+]

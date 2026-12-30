@@ -1,0 +1,7 @@
+platform: reapi
+media_type: image
+endpoint: "muse-image"
+description: "Muse Image (reAPI)"
+parameters: {}
+prompt_prefix: ""
+prompt_suffix: ""

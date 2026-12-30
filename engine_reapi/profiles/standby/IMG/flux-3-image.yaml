@@ -1,0 +1,12 @@
+platform: reapi
+media_type: image
+endpoint: "flux-3-image"
+description: "FLUX 3 Image (reAPI)"
+parameters:
+  resolution: "1k"
+  aspect_ratio: "auto"
+  grounding: true
+  safety_tolerance: 1
+  size: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

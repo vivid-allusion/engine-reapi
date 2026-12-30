@@ -1,0 +1,11 @@
+platform: reapi
+media_type: image
+endpoint: "flux-2-max"
+description: "FLUX.2 Pro Max (reAPI)"
+parameters:
+  resolution: "2MP"
+  size: "1:1"
+  safety_tolerance: 0
+  prompt_upsampling: false
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,8 @@
+platform: reapi
+media_type: image
+endpoint: "mj-v7-retexture"
+description: "Midjourney V7 Retexture (reAPI)"
+parameters:
+  speed: "fast"
+prompt_prefix: ""
+prompt_suffix: ""

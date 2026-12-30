@@ -1,0 +1,13 @@
+id = "mj-v7-remove-bg"
+label = "Midjourney V7 Remove Bg (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "mj-v7-remove-bg"
+mode = "async"
+payload_style = "model_params"
+description = "Midjourney V7 Remove Bg through reAPI."
+
+[general]
+kind = "image"
+prompt = "optional"
+image_url_param = "image_urls"

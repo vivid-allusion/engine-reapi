@@ -1,0 +1,13 @@
+platform: reapi
+media_type: image
+endpoint: "gpt-image-2.5-flare-adobe"
+description: "GPT Image 2.5 Flare Adobe (reAPI)"
+parameters:
+  quality: "auto"
+  background: "auto"
+  output_format: "png"
+  output_compression: 100
+  n: 1
+  moderation: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

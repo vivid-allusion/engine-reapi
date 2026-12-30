@@ -1,0 +1,10 @@
+platform: reapi
+media_type: image
+endpoint: "mai-image-2.7-flash"
+description: "MAI-Image-2.7 Flash (reAPI)"
+parameters:
+  size: "1:1"
+  resolution: "1K"
+  background: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

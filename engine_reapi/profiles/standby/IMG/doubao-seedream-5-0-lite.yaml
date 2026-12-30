@@ -1,0 +1,13 @@
+platform: reapi
+media_type: image
+endpoint: "doubao-seedream-5-0-lite"
+description: "Seedream 5.0 Lite (reAPI)"
+parameters:
+  size: "1:1"
+  resolution: "2k"
+  n: 1
+  output_format: "jpeg"
+  sequential_image_generation: "disabled"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

@@ -60,7 +60,13 @@ def build_input(
                 f"(the provider would reject it)"
             )
             continue
-        payload[key] = encode_param(key, value, spec)
+        head, dot, tail = key.partition(".")
+        if dot:
+            payload.setdefault(head, {})[tail] = encode_param(key, value, spec)
+        else:
+            payload[key] = encode_param(key, value, spec)
+    if spec.payload_style == "model_params" and payload:
+        payload = {"model_params": payload}
 
     if prompt and not spec.prompt_never:
         payload[PROMPT_KEY] = prompt
@@ -117,6 +123,12 @@ _CONTENT_SLOTS = {
 def _add_media(payload: dict, profile: dict, spec: EndpointSpec, item: InputFile) -> None:
     urls = list(item.reference_urls)
     refs = {slot: list(u) for slot, u in (item.references or {}).items() if u}
+    if spec.kind == "image":
+        if urls and not spec.image_url_param:
+            raise EngineError(f"{spec.model} takes no picture; {item.path.name} has one")
+        if urls:
+            _put(payload, spec, item, spec.image_url_param, urls)
+        return
     if spec.wire_ids:
         _add_media_by_wire_id(payload, spec, item, urls, refs)
         return

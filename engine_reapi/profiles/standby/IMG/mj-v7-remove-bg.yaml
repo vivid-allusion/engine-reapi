@@ -1,0 +1,7 @@
+platform: reapi
+media_type: image
+endpoint: "mj-v7-remove-bg"
+description: "Midjourney V7 Remove Bg (reAPI)"
+parameters: {}
+prompt_prefix: ""
+prompt_suffix: ""

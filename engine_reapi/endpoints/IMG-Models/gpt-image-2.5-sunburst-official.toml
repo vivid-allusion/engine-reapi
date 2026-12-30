@@ -1,0 +1,68 @@
+id = "gpt-image-2.5-sunburst-official"
+label = "GPT Image 2.5 Sunburst Official (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "gpt-image-2.5-sunburst-official"
+mode = "async"
+description = "GPT Image 2.5 Sunburst Official through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "max", label = "max" },
+]
+
+[params.background]
+label = "Background"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "opaque", label = "opaque" },
+  { value = "transparent", label = "transparent" },
+]
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "png"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+  { value = "webp", label = "webp" },
+]
+
+[params.output_compression]
+label = "Output Compression"
+type = "integer"
+default = 100
+min = 0
+max = 100
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 10
+
+[params.moderation]
+label = "Moderation"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "low", label = "low" },
+]

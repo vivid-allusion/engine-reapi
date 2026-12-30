@@ -1,0 +1,16 @@
+platform: reapi
+media_type: image
+endpoint: "doubao-seedream-5-5"
+description: "Seedream 5.5 (reAPI)"
+parameters:
+  size: "2K"
+  layer_decomposition: false
+  layer_decomposition_options.max_images: 30
+  layer_decomposition_options.text_recognition: false
+  background: "auto"
+  output_format: "png"
+  optimize_prompt_options.mode: "standard"
+  watermark: false
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

@@ -1,0 +1,14 @@
+platform: reapi
+media_type: image
+endpoint: "minimax-h3-image-highspeed"
+description: "MiniMax H3 Image Highspeed (reAPI)"
+parameters:
+  n: 1
+  aspect_ratio: "1:1"
+  area: "1K"
+  disable_prompt_enhanced: false
+  output_format: "jpeg"
+  output_compression: 95
+  aigc_watermark: false
+prompt_prefix: ""
+prompt_suffix: ""

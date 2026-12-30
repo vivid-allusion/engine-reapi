@@ -1,0 +1,151 @@
+id = "midjourney"
+label = "Midjourney V8 (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "midjourney"
+mode = "async"
+description = "Midjourney V8 through reAPI."
+
+[general]
+kind = "image"
+prompt = "optional"
+image_url_param = "image_urls"
+
+[params.size]
+label = "Size"
+type = "select"
+default = "16:9"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "2:1", label = "2:1" },
+  { value = "1:2", label = "1:2" },
+  { value = "21:9", label = "21:9" },
+  { value = "9:21", label = "9:21" },
+]
+
+[params.version]
+label = "Version"
+type = "select"
+default = "8.2"
+options = [
+  { value = "8.2", label = "8.2" },
+  { value = "8.1", label = "8.1" },
+  { value = "8", label = "8" },
+  { value = "niji 8", label = "niji 8" },
+  { value = "niji 7", label = "niji 7" },
+  { value = "niji 6", label = "niji 6" },
+  { value = "7", label = "7" },
+  { value = "6", label = "6" },
+  { value = "6.1", label = "6.1" },
+  { value = "5.2", label = "5.2" },
+  { value = "5.1", label = "5.1" },
+]
+
+[params.speed]
+label = "Speed"
+type = "select"
+default = "relax"
+options = [
+  { value = "relax", label = "relax" },
+  { value = "fast", label = "fast" },
+  { value = "turbo", label = "turbo" },
+]
+
+[params.quality]
+label = "Quality"
+type = "select"
+options = [
+  { value = "0.25", label = "0.25" },
+  { value = "0.5", label = "0.5" },
+  { value = "1", label = "1" },
+  { value = "2", label = "2" },
+]
+
+[params.niji]
+label = "Niji"
+type = "boolean"
+
+[params.seed]
+label = "Seed"
+type = "integer"
+
+[params.stylize]
+label = "Stylize"
+type = "integer"
+min = 0
+max = 1000
+
+[params.chaos]
+label = "Chaos"
+type = "integer"
+min = 0
+max = 100
+
+[params.weird]
+label = "Weird"
+type = "integer"
+min = 0
+max = 3000
+
+[params.tile]
+label = "Tile"
+type = "boolean"
+
+[params.raw]
+label = "Raw"
+type = "boolean"
+
+[params.draft]
+label = "Draft"
+type = "boolean"
+
+[params.hd]
+label = "Hd"
+type = "boolean"
+
+[params.iw]
+label = "Iw"
+type = "number"
+min = 0
+max = 3
+
+[params.cw]
+label = "Cw"
+type = "integer"
+min = 0
+max = 100
+
+[params.sw]
+label = "Sw"
+type = "integer"
+min = 0
+max = 1000
+
+[params.dw]
+label = "Dw"
+type = "number"
+min = 0
+max = 100
+
+[params.repeat]
+label = "Repeat"
+type = "integer"
+min = 2
+max = 40
+
+[params.stop]
+label = "Stop"
+type = "integer"
+min = 10
+max = 100
+
+[params.content_filter]
+label = "Content Filter"
+type = "boolean"
+default = true

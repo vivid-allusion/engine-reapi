@@ -1,0 +1,36 @@
+id = "kling-image-4-0-long-image"
+label = "Kling Image 4.0 Long Image (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "kling-image-4-0-long-image"
+mode = "async"
+description = "Kling Image 4.0 Long Image through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+
+[params.length]
+label = "Length"
+type = "select"
+default = "medium"
+options = [
+  { value = "short", label = "short" },
+  { value = "medium", label = "medium" },
+  { value = "long", label = "long" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1k"
+options = [
+  { value = "1k", label = "1k" },
+  { value = "2k", label = "2k" },
+]
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false

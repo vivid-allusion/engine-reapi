@@ -1,0 +1,58 @@
+id = "grok-imagine"
+label = "Grok Imagine (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "grok-imagine"
+mode = "async"
+description = "Grok Imagine through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "standard"
+options = [
+  { value = "standard", label = "standard" },
+  { value = "high", label = "high" },
+]
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 10
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:3", label = "4:3" },
+  { value = "9:16", label = "9:16" },
+  { value = "16:9", label = "16:9" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "9:19.5", label = "9:19.5" },
+  { value = "19.5:9", label = "19.5:9" },
+  { value = "9:20", label = "9:20" },
+  { value = "20:9", label = "20:9" },
+  { value = "1:2", label = "1:2" },
+  { value = "2:1", label = "2:1" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1k"
+options = [
+  { value = "1k", label = "1k" },
+  { value = "2k", label = "2k" },
+]

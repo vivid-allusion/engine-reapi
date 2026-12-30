@@ -1,0 +1,60 @@
+id = "qwen-image-3.0-pro"
+label = "Qwen Image 3.0 Pro (reAPI)"
+category = "IMG"
+platform = "reapi"
+endpoint = "qwen-image-3.0-pro"
+mode = "async"
+description = "Qwen Image 3.0 Pro through reAPI."
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 6
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+]
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = false
+
+[params.prompt_extend_mode]
+label = "Prompt Extend Mode"
+type = "select"
+options = [
+  { value = "direct", label = "direct" },
+  { value = "agent", label = "agent" },
+]
+
+[params.content_filter]
+label = "Content Filter"
+type = "boolean"
+default = true

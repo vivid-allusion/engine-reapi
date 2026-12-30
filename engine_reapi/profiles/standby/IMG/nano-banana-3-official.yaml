@@ -1,0 +1,13 @@
+platform: reapi
+media_type: image
+endpoint: "nano-banana-3-official"
+description: "Nano Banana 3 Official (reAPI)"
+parameters:
+  task: "generate"
+  aspect_ratio: "auto"
+  resolution: "1k"
+  background: "auto"
+  output_format: "png"
+  thinking_level: "medium"
+prompt_prefix: ""
+prompt_suffix: ""

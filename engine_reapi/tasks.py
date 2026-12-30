@@ -52,7 +52,7 @@ def await_task(request: RequestFn, job: dict, *, status_path: str, poll_interval
 
 
 def assets_from(record: dict) -> list[dict]:
-    """The finished clip: the first of ``output.video_urls``."""
+    """The finished clip or picture: the first of ``output.video_urls`` or ``output.image_urls``."""
     output = record.get("output")
-    urls = output.get("video_urls") if isinstance(output, dict) else None
+    urls = (output.get("video_urls") or output.get("image_urls")) if isinstance(output, dict) else None
     return [{"url": str(urls[0])}] if urls else []

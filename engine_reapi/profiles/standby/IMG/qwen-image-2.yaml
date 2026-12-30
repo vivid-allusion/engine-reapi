@@ -1,0 +1,10 @@
+platform: reapi
+media_type: image
+endpoint: "qwen-image-2"
+description: "Qwen Image 2 (reAPI)"
+parameters:
+  image_size: "16:9"
+  output_format: "png"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

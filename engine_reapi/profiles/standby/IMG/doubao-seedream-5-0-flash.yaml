@@ -1,0 +1,15 @@
+platform: reapi
+media_type: image
+endpoint: "doubao-seedream-5-0-flash"
+description: "Seedream 5.0 Flash (reAPI)"
+parameters:
+  size: "auto"
+  resolution: "1K"
+  layer_decomposition: false
+  background: "opaque"
+  output_format: "jpeg"
+  optimize_prompt_options.mode: "standard"
+  watermark: false
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""

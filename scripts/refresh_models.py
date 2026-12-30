@@ -1,9 +1,11 @@
-"""Write one endpoint TOML and standby YAML per video model id on reAPI's pages.
+"""Write one endpoint TOML and standby YAML per video and image model id on reAPI's pages.
 
-    python scripts/refresh_models.py [--pages <folder of llms.txt pages>]
+    python scripts/refresh_models.py [--pages <video pages>] [--image-pages <image pages>]
 
-Without ``--pages`` the pages are fetched from reapi.ai. The list is rewritten
-whole: a model that is gone from the pages loses its two files.
+Each folder holds saved llms.txt pages. With neither, both lists are fetched from
+reapi.ai; with one, only that list is rewritten. A list is rewritten whole: a
+model that is gone from the pages loses its two files. An image label changed
+by hand is kept.
 """
 
 import argparse
@@ -16,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "engine_reapi"
 TOMLS = ROOT / "endpoints" / "VID-Models"
 STANDBY = ROOT / "profiles" / "standby" / "VID"
+IMG_TOMLS = ROOT / "endpoints" / "IMG-Models"
+IMG_STANDBY = ROOT / "profiles" / "standby" / "IMG"
 INDEX = "https://reapi.ai/llms.txt"
 
 #: Entries made by hand, never written or removed here; their pages are skipped.
@@ -61,6 +65,26 @@ FILES = {
     },
 }
 
+#: Ids that only act on an earlier task, need a mask and canvas, or make a clip.
+IMG_LEFT_OUT = {
+    "mj-v7-variation", "mj-v7-upscale", "mj-v7-remix", "mj-v7-enhance", "mj-v7-pan",
+    "mj-v7-outpaint", "mj-v7-inpaint", "mj-v7-edit", "mj-v7-upload-paint", "midjourney-video",
+}
+#: Midjourney follow-ups on an earlier task, and fields that change the reply's shape.
+IMG_NOT_OFFERED = {"stream", "response_format"}
+IMG_FOLLOW_UPS = {
+    "midjourney-v8": {"task_id", "video_type", "animate_mode", "motion", "batch_size", "end_url",
+                      "index", "custom_id", "direction", "zoom_ratio", "dimensions"},
+    "midjourney-v9": {"parent_task_id", "index", "mode"},
+}
+#: The settings these ids take in model_params, from the page's docs.
+MODEL_PARAMS = {
+    "mj-v7": {"speed": ["draft", "fast", "turbo"]},
+    "mj-v7-retexture": {"speed": ["fast", "turbo"]},
+    "mj-v7-remove-bg": {},
+}
+PICTURE_FIELDS = ("image_urls", "images", "image", "input_urls", "image_url")
+
 SLOTS = {
     "reference_images": ("image_references", "img_references", "reference_image_urls",
                          "reference_images", "image_urls"),
@@ -83,15 +107,15 @@ def fetch(url):
         return response.read().decode("utf-8")
 
 
-def fetch_pages():
-    section = fetch(INDEX).split("## Video generation models", 1)[1].split("\n## ", 1)[0]
+def fetch_pages(heading="## Video generation models"):
+    section = fetch(INDEX).split(heading, 1)[1].split("\n## ", 1)[0]
     pages = {}
     for line in section.splitlines():
         link = re.search(r"\((https://reapi\.ai/models/([^/)]+)/llms\.txt)\)", line)
         if link and "API not available" not in line:
             pages[link.group(2)] = fetch(link.group(1))
     if not pages:
-        raise SystemExit(f"no video models found in {INDEX}; nothing changed")
+        raise SystemExit(f"no models under {heading!r} in {INDEX}; nothing changed")
     return pages
 
 
@@ -123,7 +147,7 @@ def parse_fields(text):
             rest = rest[bounds.end():]
         choices = re.match(r", one of: (.*?)\)(?: — .*)?$", rest)
         if choices:
-            field["values"] = choices.group(1).split(" | ")
+            field["values"] = re.sub(r", or a custom value$", "", choices.group(1)).split(" | ")
     return fields
 
 
@@ -256,9 +280,20 @@ def render(slug, model, name, prompt, wire_ids, fields):
     for slot in slots:
         toml += ["", f"[params.{slot}]", f"label = {q(slot.replace('_', ' ').capitalize())}",
                  'type = "text"', "list = true"]
+    start = param_lines(params, toml)
+    profile = ["platform: reapi", "media_type: video", f"endpoint: {q(model)}",
+               f"description: {q(label)}", "parameters:" if start else "parameters: {}", *start,
+               'prompt_prefix: ""', 'prompt_suffix: ""', "duration_param_name: duration"]
+    return "\n".join(toml) + "\n", "\n".join(profile) + "\n"
+
+
+def param_lines(params, toml):
+    """Add each setting's TOML table to ``toml``; return its standby YAML lines."""
+    q = json.dumps
     start = []
     for key, param in params.items():
-        toml += ["", f"[params.{key}]", f"label = {q(key.replace('_', ' ').title())}"]
+        table = q(key) if "." in key else key
+        toml += ["", f"[params.{table}]", f"label = {q(key.replace('_', ' ').title())}"]
         for attr, value in param.items():
             if attr == "options":
                 toml += ["options = ["] + [
@@ -267,36 +302,99 @@ def render(slug, model, name, prompt, wire_ids, fields):
                 toml.append(f"{attr} = {q(value)}")
         if "default" in param:
             start.append(f"  {key}: {q(param['default'])}")
-    profile = ["platform: reapi", "media_type: video", f"endpoint: {q(model)}",
+    return start
+
+
+def image_settings(slug, model, fields):
+    """Every choice, on/off and number on the page, each with its start value."""
+    if model in MODEL_PARAMS:
+        fields = {n: {**fields[n], "values": v} for n, v in MODEL_PARAMS[model].items()}
+    skip = IMG_NOT_OFFERED | IMG_FOLLOW_UPS.get(slug, set())
+    offered = {}
+    for name, field in fields.items():
+        kind = "select" if "values" in field else field["type"]
+        if name in skip or kind not in ("select", "boolean", "integer", "number"):
+            continue
+        if kind == "integer" and "min" in field and field["min"] == field.get("max"):
+            continue
+        param = {"type": kind}
+        if name != "seed" and "default" in field:
+            param["default"] = str(field["default"]) if kind == "select" else field["default"]
+        elif field["required"] and kind == "select":
+            param["default"] = field["values"][0]
+        if kind == "select":
+            param["options"] = field["values"]
+        else:
+            param.update({key: field[key] for key in ("min", "max") if key in field})
+        offered[name] = param
+    return offered
+
+
+def render_image(slug, model, name, prompt, fields):
+    """The image entry's TOML and standby YAML; a label set by hand stays."""
+    q = json.dumps
+    label = f"{name} (reAPI)"
+    old = IMG_TOMLS / f"{model}.toml"
+    kept = old.is_file() and re.search(r"^label = (.+)$", old.read_text(encoding="utf-8"), re.M)
+    if kept:
+        label = json.loads(kept.group(1))
+    toml = [f"id = {q(model)}", f"label = {q(label)}", 'category = "IMG"', 'platform = "reapi"',
+            f"endpoint = {q(model)}", 'mode = "async"']
+    if model in MODEL_PARAMS:
+        toml.append('payload_style = "model_params"')
+    toml += [f"description = {q(name + ' through reAPI.')}", "", "[general]", 'kind = "image"',
+             f"prompt = {q(prompt)}"]
+    picture = next((n for n in PICTURE_FIELDS if n in fields), None)
+    if picture:
+        toml.append(f"image_url_param = {q(picture)}")
+    start = param_lines(image_settings(slug, model, fields), toml)
+    profile = ["platform: reapi", "media_type: image", f"endpoint: {q(model)}",
                f"description: {q(label)}", "parameters:" if start else "parameters: {}", *start,
-               'prompt_prefix: ""', 'prompt_suffix: ""', "duration_param_name: duration"]
+               'prompt_prefix: ""', 'prompt_suffix: ""']
     return "\n".join(toml) + "\n", "\n".join(profile) + "\n"
+
+
+def read_pages(folder):
+    pages = {p.stem: p.read_text(encoding="utf-8") for p in folder.glob("*.txt")}
+    if not pages:
+        raise SystemExit(f"no *.txt pages in {folder}; nothing changed")
+    return pages
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--pages", type=Path, help="folder of saved llms.txt pages (*.txt)")
-    folder = parser.parse_args().pages
-    if folder:
-        pages = {p.stem: p.read_text(encoding="utf-8") for p in folder.glob("*.txt")}
-        if not pages:
-            raise SystemExit(f"no *.txt pages in {folder}; nothing changed")
-    else:
-        pages = fetch_pages()
+    parser.add_argument("--pages", type=Path, help="folder of saved video llms.txt pages (*.txt)")
+    parser.add_argument("--image-pages", type=Path, help="folder of saved image llms.txt pages (*.txt)")
+    args = parser.parse_args()
 
     # Render everything before touching a file, so a page that cannot be read changes nothing.
-    written = {}
-    for slug, text in sorted(pages.items()):
-        if slug not in KEEP_PAGES:
-            for entry in entries(slug, text):
-                written[entry[0]] = render(slug, *entry)
-    for folder, suffix, part in ((TOMLS, ".toml", 0), (STANDBY, ".yaml", 1)):
-        for old in folder.glob(f"*{suffix}"):
-            if old.stem not in written and old.stem not in KEEP_FILES:
-                old.unlink()
-        for model, texts in written.items():
-            (folder / f"{model}{suffix}").write_text(texts[part], encoding="utf-8", newline="\n")
-    print(f"{len(written)} models written from {len(pages)} pages")
+    lists = []
+    if args.pages or not args.image_pages:
+        pages = read_pages(args.pages) if args.pages else fetch_pages()
+        written = {}
+        for slug, text in sorted(pages.items()):
+            if slug not in KEEP_PAGES:
+                for entry in entries(slug, text):
+                    written[entry[0]] = render(slug, *entry)
+        lists.append((TOMLS, STANDBY, KEEP_FILES, written, len(pages)))
+    if args.image_pages or not args.pages:
+        pages = (read_pages(args.image_pages) if args.image_pages
+                 else fetch_pages("## Image generation models"))
+        written = {}
+        for slug, text in sorted(pages.items()):
+            for model, name, prompt, _, fields in entries(slug, text):
+                if model not in IMG_LEFT_OUT:
+                    written[model] = render_image(slug, model, name, prompt, fields)
+        lists.append((IMG_TOMLS, IMG_STANDBY, set(), written, len(pages)))
+    for tomls, standby, keep, written, count in lists:
+        for folder, suffix, part in ((tomls, ".toml", 0), (standby, ".yaml", 1)):
+            folder.mkdir(parents=True, exist_ok=True)
+            for old in folder.glob(f"*{suffix}"):
+                if old.stem not in written and old.stem not in keep:
+                    old.unlink()
+            for model, texts in written.items():
+                (folder / f"{model}{suffix}").write_text(texts[part], encoding="utf-8", newline="\n")
+        print(f"{len(written)} models written from {count} pages")
 
 
 if __name__ == "__main__":

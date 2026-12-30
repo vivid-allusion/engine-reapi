@@ -1,0 +1,12 @@
+platform: reapi
+media_type: image
+endpoint: "qwen-image-3.0-pro"
+description: "Qwen Image 3.0 Pro (reAPI)"
+parameters:
+  n: 1
+  size: "1:1"
+  resolution: "1K"
+  prompt_extend: false
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""
