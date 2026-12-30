@@ -9,8 +9,9 @@ The rules, all of them learned from a provider rejecting a payload:
   warning** — the provider's per-field message is easy to miss in a batch;
 * an unset value (``""``, nothing, an empty list) is omitted, never sent: an
   empty ``negative_prompt`` is a different request from no negative prompt;
-* media goes where reAPI's reference puts it: the primary pictures as
-  ``image_with_roles`` first/last frame, declared slots as ``image_urls``,
+* media goes where reAPI's reference puts it: the catalogue entry's ``files``
+  names the field for each picture and slot; without one, the primary pictures
+  are ``image_with_roles`` first/last frame and the slots ``image_urls``,
   ``video_urls``, ``audio_urls``; more than a start and end picture refuses.
 """
 
@@ -49,7 +50,7 @@ def build_input(
     payload: dict[str, Any] = {}
 
     for key, value in params.items():
-        if key in NON_PAYLOAD_KEYS or key == PROMPT_KEY:
+        if (key in NON_PAYLOAD_KEYS and key not in spec.params) or key == PROMPT_KEY:
             continue
         if is_unset(value):
             continue
@@ -91,6 +92,8 @@ def encode_param(key: str, value: Any, spec: EndpointSpec) -> Any:
         return _to_float(value)
     if param_type == "boolean":
         return _to_bool(value)
+    if param_type == "select" and str(value).isdigit():
+        return int(value)  # reAPI rejects "8" where it lists 8
     if param_type == "text" and not isinstance(value, str):
         return str(value)
     return value
@@ -102,6 +105,13 @@ _SLOT_FIELDS = {
     "reference_videos": "video_urls",
     "reference_audios": "audio_urls",
 }
+_FRAME_ROLES = ("first_frame", "last_frame")
+_OBJECT_FIELDS = {"image_references", "video_references", "audio_references"}
+_CONTENT_SLOTS = {
+    "reference_images": ("image_url", "reference_image"),
+    "reference_videos": ("video_url", "reference_video"),
+    "reference_audios": ("audio_url", "reference_audio"),
+}
 
 
 def _add_media(payload: dict, profile: dict, spec: EndpointSpec, item: InputFile) -> None:
@@ -110,16 +120,61 @@ def _add_media(payload: dict, profile: dict, spec: EndpointSpec, item: InputFile
     if spec.wire_ids:
         _add_media_by_wire_id(payload, spec, item, urls, refs)
         return
-    if len(urls) > 2:
+    files = spec.files or {"start": "image_with_roles", "end": "image_with_roles"}
+    most = 2 if "end" in files or "content" in files else 1
+    if len(urls) > most:
         raise EngineError(
-            f"{spec.model} takes a start and an end picture; {item.path.name} carries {len(urls)} links"
+            f"{spec.model} takes at most {most} start/end picture(s); "
+            f"{item.path.name} carries {len(urls)} links"
         )
+    if "content" in files:
+        _add_content(payload, urls, refs)
+        return
     if urls:
-        roles = ("first_frame", "last_frame")
-        payload["image_with_roles"] = [{"url": u, "role": r} for u, r in zip(urls, roles)]
-    for slot, slot_urls in (item.references or {}).items():
-        if slot_urls:
-            payload[_SLOT_FIELDS.get(slot, slot)] = list(slot_urls)
+        start = files.get("start")
+        if not start:
+            raise EngineError(f"{spec.model} takes no start picture; {item.path.name} has one")
+        if start == "image_with_roles":
+            payload[start] = [{"url": u, "role": r} for u, r in zip(urls, _FRAME_ROLES)]
+        elif len(urls) == 1:
+            _put(payload, spec, item, start, urls)
+        else:
+            start = files.get("start_with_end", start)
+            if start == files["end"]:
+                _put(payload, spec, item, start, urls)
+            else:
+                _put(payload, spec, item, start, urls[:1])
+                _put(payload, spec, item, files["end"], urls[1:])
+    for slot, slot_urls in refs.items():
+        _put(payload, spec, item, files.get(slot, _SLOT_FIELDS.get(slot, slot)), slot_urls)
+
+
+def _put(payload: dict, spec: EndpointSpec, item: InputFile, key: str, urls: list) -> None:
+    """Write ``urls`` to one reAPI field, in the shape its name says it takes."""
+    if key in payload:
+        raise EngineError(
+            f"{spec.model} cannot take a start picture together with reference pictures; "
+            f"{item.path.name} has both"
+        )
+    if key in _OBJECT_FIELDS:
+        payload[key] = [{"url": u} for u in urls]
+    elif not key.endswith(("_url", "_frame", "_frame_image")):
+        payload[key] = list(urls)
+    elif len(urls) == 1:
+        payload[key] = urls[0]
+    else:
+        raise EngineError(f"{spec.model} takes one {key}; {item.path.name} carries {len(urls)}")
+
+
+def _add_content(payload: dict, urls: list, refs: dict) -> None:
+    """Native content blocks: the prompt and every file, each with its role."""
+    blocks = [{"type": "text", "text": payload.pop(PROMPT_KEY, "")}]
+    media = [("image_url", role, url) for role, url in zip(_FRAME_ROLES, urls)]
+    for slot, slot_urls in refs.items():
+        kind, role = _CONTENT_SLOTS[slot]
+        media += [(kind, role, url) for url in slot_urls]
+    blocks += [{"type": kind, kind: {"url": url}, "role": role} for kind, role, url in media]
+    payload["content"] = blocks
 
 
 def _add_media_by_wire_id(

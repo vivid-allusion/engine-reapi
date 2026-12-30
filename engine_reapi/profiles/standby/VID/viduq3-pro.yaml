@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "viduq3-pro"
+description: "Vidu Q3 Pro (reAPI)"
+parameters:
+  resolution: "720p"
+  aspect_ratio: "16:9"
+  duration: 5
+  audio: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,87 @@
+id = "wan3.0-video-prime"
+label = "Wan 3.0 Video Prime (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "wan3.0-video-prime"
+mode = "async"
+description = "Wan 3.0 Video Prime through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos", "reference_audios"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "reference_image_urls"
+reference_videos = "reference_video_urls"
+reference_audios = "reference_audio_urls"
+start = "first_frame_url"
+end = "last_frame_url"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080P"
+options = [
+  { value = "480P", label = "480P" },
+  { value = "720P", label = "720P" },
+  { value = "1080P", label = "1080P" },
+]
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "adaptive"
+options = [
+  { value = "adaptive", label = "adaptive" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "21:9", label = "21:9" },
+]
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 2
+max = 30
+
+[params.audio]
+label = "Audio"
+type = "boolean"
+default = true
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false
+
+[params.prompt_extend]
+label = "Prompt Extend"
+type = "boolean"
+default = true
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = -1
+max = 2147483647

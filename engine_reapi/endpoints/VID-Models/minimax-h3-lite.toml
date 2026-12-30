@@ -1,0 +1,92 @@
+id = "minimax-h3-lite"
+label = "MiniMax H3 Lite (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "minimax-h3-lite"
+mode = "async"
+description = "MiniMax H3 Lite through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos", "reference_audios"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "reference_image_urls"
+reference_videos = "reference_video_urls"
+reference_audios = "reference_audio_urls"
+start = "first_frame_url"
+end = "last_frame_url"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "21:9", label = "21:9" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "adaptive", label = "adaptive" },
+]
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 6
+min = 4
+max = 15
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "2K"
+options = [
+  { value = "480P", label = "480P" },
+  { value = "768P", label = "768P" },
+  { value = "1080P", label = "1080P" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "low"
+options = [
+  { value = "low", label = "low" },
+  { value = "high", label = "high" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+
+[params.enhance]
+label = "Enhance"
+type = "boolean"
+default = true
+
+[params.content_filter]
+label = "Content Filter"
+type = "boolean"
+default = true

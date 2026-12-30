@@ -1,0 +1,11 @@
+platform: reapi
+media_type: video
+endpoint: "pixverse-v7"
+description: "PixVerse V7 (reAPI)"
+parameters:
+  duration: 5
+  resolution: "720p"
+  audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,14 @@
+platform: reapi
+media_type: video
+endpoint: "minimax-h3-lite"
+description: "MiniMax H3 Lite (reAPI)"
+parameters:
+  aspect_ratio: "16:9"
+  duration: 6
+  resolution: "2K"
+  quality: "low"
+  enhance: true
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

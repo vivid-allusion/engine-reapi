@@ -1,0 +1,19 @@
+platform: reapi
+media_type: video
+endpoint: "seedance-2-6-flash"
+description: "Seedance 2.6 Flash (reAPI)"
+parameters:
+  omni_reference_task_type: "auto"
+  duration: 5
+  size: "adaptive"
+  resolution: "720p"
+  bitrate_mode: "default"
+  generate_audio: true
+  output_format: "mp4"
+  watermark: false
+  return_last_frame: false
+  content_filter: true
+  service_tier: "default"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

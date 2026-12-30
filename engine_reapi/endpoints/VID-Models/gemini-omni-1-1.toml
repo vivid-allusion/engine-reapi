@@ -1,0 +1,73 @@
+id = "gemini-omni-1-1"
+label = "Gemini Omni 1.1 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "gemini-omni-1-1"
+mode = "async"
+description = "Gemini Omni 1.1 through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+reference_videos = "video_urls"
+start = "image_urls"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.generation_type]
+label = "Generation Type"
+type = "select"
+default = "frame"
+options = [
+  { value = "frame", label = "frame" },
+  { value = "reference", label = "reference" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "360p", label = "360p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = "6"
+options = [
+  { value = "4", label = "4" },
+  { value = "6", label = "6" },
+  { value = "8", label = "8" },
+  { value = "10", label = "10" },
+]
+
+[params.content_filter]
+label = "Content Filter"
+type = "boolean"
+default = true

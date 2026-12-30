@@ -1,0 +1,67 @@
+id = "viduq4-preview"
+label = "Vidu Q4 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "viduq4-preview"
+mode = "async"
+description = "Vidu Q4 through reAPI."
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images", "reference_audios"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+reference_audios = "audio_urls"
+start = "first_frame_image"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "540p", label = "540p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 3
+max = 16
+
+[params.audio]
+label = "Audio"
+type = "boolean"
+default = true
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+]
+
+[params.seed]
+label = "Seed"
+type = "integer"

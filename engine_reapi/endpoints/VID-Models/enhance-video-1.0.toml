@@ -1,0 +1,106 @@
+id = "enhance-video-1.0"
+label = "Enhance Video 1.0 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "enhance-video-1.0"
+mode = "async"
+description = "Enhance Video 1.0 through reAPI."
+
+[general]
+kind = "video"
+prompt = "none"
+slots = ["reference_videos"]
+duration_param_name = "duration"
+
+[general.files]
+reference_videos = "video_url"
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.tool_version]
+label = "Tool Version"
+type = "select"
+default = "standard"
+options = [
+  { value = "lite", label = "lite" },
+  { value = "standard", label = "standard" },
+  { value = "professional", label = "professional" },
+]
+
+[params.scene]
+label = "Scene"
+type = "select"
+default = "common"
+options = [
+  { value = "common", label = "common" },
+  { value = "ugc", label = "ugc" },
+  { value = "short_series", label = "short_series" },
+  { value = "aigc", label = "aigc" },
+  { value = "old_film", label = "old_film" },
+]
+
+[params.enhance_style]
+label = "Enhance Style"
+type = "select"
+options = [
+  { value = "hd", label = "hd" },
+  { value = "natural", label = "natural" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "240p", label = "240p" },
+  { value = "360p", label = "360p" },
+  { value = "480p", label = "480p" },
+  { value = "540p", label = "540p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "2k", label = "2k" },
+  { value = "4k", label = "4k" },
+  { value = "6k", label = "6k" },
+  { value = "8k", label = "8k" },
+]
+
+[params.resolution_limit]
+label = "Resolution Limit"
+type = "integer"
+min = 128
+max = 4320
+
+[params.bitrate_level]
+label = "Bitrate Level"
+type = "select"
+default = "medium"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+
+[params.bitrate]
+label = "Bitrate"
+type = "integer"
+min = 10
+max = 150000
+
+[params.bit_depth]
+label = "Bit Depth"
+type = "select"
+options = [
+  { value = "8", label = "8" },
+  { value = "10", label = "10" },
+  { value = "12", label = "12" },
+  { value = "16", label = "16" },
+]
+
+[params.fps]
+label = "Fps"
+type = "integer"
+min = 15
+max = 120

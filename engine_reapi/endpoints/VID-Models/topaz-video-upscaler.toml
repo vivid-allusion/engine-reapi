@@ -1,0 +1,105 @@
+id = "topaz-video-upscaler"
+label = "Topaz Video Upscaler (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "topaz-video-upscaler"
+mode = "async"
+description = "Topaz Video Upscaler through reAPI."
+
+[general]
+kind = "video"
+prompt = "none"
+slots = ["reference_videos"]
+duration_param_name = "duration"
+
+[general.files]
+reference_videos = "video_url"
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.enhancement_model]
+label = "Enhancement Model"
+type = "select"
+default = "Proteus"
+options = [
+  { value = "Proteus", label = "Proteus" },
+  { value = "Artemis HQ", label = "Artemis HQ" },
+  { value = "Artemis MQ", label = "Artemis MQ" },
+  { value = "Artemis LQ", label = "Artemis LQ" },
+  { value = "Gaia HQ", label = "Gaia HQ" },
+  { value = "Gaia CG", label = "Gaia CG" },
+  { value = "Gaia 2", label = "Gaia 2" },
+  { value = "Nyx", label = "Nyx" },
+  { value = "Nyx Fast", label = "Nyx Fast" },
+  { value = "Nyx XL", label = "Nyx XL" },
+  { value = "Nyx HF", label = "Nyx HF" },
+  { value = "Starlight Precise 2.5", label = "Starlight Precise 2.5" },
+  { value = "Starlight HQ", label = "Starlight HQ" },
+  { value = "Starlight Mini", label = "Starlight Mini" },
+  { value = "Starlight Sharp", label = "Starlight Sharp" },
+  { value = "Starlight Fast 2", label = "Starlight Fast 2" },
+  { value = "Starlight Precise 1", label = "Starlight Precise 1" },
+  { value = "Starlight Precise 2", label = "Starlight Precise 2" },
+  { value = "Starlight Fast 1", label = "Starlight Fast 1" },
+]
+
+[params.upscale_factor]
+label = "Upscale Factor"
+type = "number"
+default = 2
+min = 1
+max = 4
+
+[params.target_fps]
+label = "Target Fps"
+type = "integer"
+min = 16
+max = 60
+
+[params.compression]
+label = "Compression"
+type = "number"
+min = 0
+max = 1
+
+[params.noise]
+label = "Noise"
+type = "number"
+min = 0
+max = 1
+
+[params.halo]
+label = "Halo"
+type = "number"
+min = 0
+max = 1
+
+[params.recover_detail]
+label = "Recover Detail"
+type = "number"
+min = 0
+max = 1
+
+[params.grain]
+label = "Grain"
+type = "number"
+min = 0
+max = 0.1
+
+[params.H264_output]
+label = "H264 Output"
+type = "boolean"
+default = false
+
+[params.ten_bit_output]
+label = "Ten Bit Output"
+type = "boolean"
+default = false
+
+[params.enable_safety_checker]
+label = "Enable Safety Checker"
+type = "boolean"
+default = true

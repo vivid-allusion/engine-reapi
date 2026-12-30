@@ -1,0 +1,21 @@
+id = "video-background-remover"
+label = "Video Background Remover (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "video-background-remover"
+mode = "async"
+description = "Video Background Remover through reAPI."
+
+[general]
+kind = "video"
+prompt = "none"
+slots = ["reference_videos"]
+duration_param_name = "duration"
+
+[general.files]
+reference_videos = "video_url"
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true

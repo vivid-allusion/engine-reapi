@@ -1,0 +1,16 @@
+platform: reapi
+media_type: video
+endpoint: "doubao-seedance-2.0-eco-mini"
+description: "Seedance 2.0 Mini Eco (reAPI)"
+parameters:
+  generate_audio: false
+  resolution: "720p"
+  bitrate_mode: "default"
+  duration: 5
+  web_search: false
+  content_filter: true
+  size: "adaptive"
+  tools: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

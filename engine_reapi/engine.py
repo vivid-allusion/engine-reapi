@@ -106,7 +106,10 @@ class Engine:
             time.sleep(delay)
 
         finish_id = str(item.metadata.get("draft_task_id") or "")
-        draft = _to_bool(params.pop("draft", False)) is True and not finish_id
+        # A model with a draft field of its own, but no draft-to-final, keeps it as a setting.
+        draft = False
+        if spec.draft_mode or "draft" not in spec.params:
+            draft = _to_bool(params.pop("draft", False)) is True and not finish_id
         prompt = compose_prompt(self._profile, item)
         ctx = {"stage": "building the request", "generation_id": ""}
 

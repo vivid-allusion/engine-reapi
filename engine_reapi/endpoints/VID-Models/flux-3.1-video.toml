@@ -1,0 +1,89 @@
+id = "flux-3.1-video"
+label = "FLUX 3.1 Video (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "flux-3.1-video"
+mode = "async"
+description = "FLUX 3.1 Video through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos", "reference_audios"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+reference_videos = "video_urls"
+reference_audios = "audio_urls"
+start = "first_frame_image"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.mode]
+label = "Mode"
+type = "select"
+default = "quality"
+options = [
+  { value = "quality", label = "quality" },
+  { value = "fast", label = "fast" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "hd"
+options = [
+  { value = "hd", label = "hd" },
+  { value = "fhd", label = "fhd" },
+  { value = "qhd", label = "qhd" },
+  { value = "uhd", label = "uhd" },
+]
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 5
+max = 20
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "2:1", label = "2:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "9:21", label = "9:21" },
+]
+
+[params.safety_tolerance]
+label = "Safety Tolerance"
+type = "integer"
+default = 2
+min = 0
+max = 2
+
+[params.content_filter]
+label = "Content Filter"
+type = "boolean"
+default = true

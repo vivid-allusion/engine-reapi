@@ -1,0 +1,37 @@
+id = "kling-4-5-preview"
+label = "Kling 4.5 Preview (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "kling-4-5-preview"
+mode = "async"
+description = "Kling 4.5 Preview through reAPI."
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+start = "first_frame_image"
+end = "last_frame_image"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "1080p", label = "1080p" },
+]

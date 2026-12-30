@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "pixverse-v6-max"
+description: "PixVerse V6 Max (reAPI)"
+parameters:
+  resolution: "540p"
+  duration: 5
+  aspect_ratio: "16:9"
+  audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

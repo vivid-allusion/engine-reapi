@@ -1,0 +1,15 @@
+platform: reapi
+media_type: video
+endpoint: "muse-video-2"
+description: "Muse Video 2 (reAPI)"
+parameters:
+  duration: 10
+  resolution: "720p"
+  output_format: "mp4"
+  audio: true
+  mute_voice: false
+  prompt_policy: "preserve_intent"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

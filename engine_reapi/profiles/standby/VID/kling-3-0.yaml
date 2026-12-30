@@ -1,0 +1,13 @@
+platform: reapi
+media_type: video
+endpoint: "kling-3-0"
+description: "Kling 3.0 (reAPI)"
+parameters:
+  duration: 6
+  aspect_ratio: "16:9"
+  mode: "pro"
+  sound: false
+  multi_shots: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

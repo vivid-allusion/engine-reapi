@@ -10,7 +10,19 @@ from engine_reapi.catalog import load_catalog  # noqa: E402
 def test_the_models_are_async_and_only_face_and_pr_draft():
     specs = {s.model: s for s in load_catalog().specs()}
     seedance = {"doubao-seedance-2.5-face", "doubao-seedance-2.5-eco", "seedance-2.5-pr"}
-    assert set(specs) == seedance | {"magi-2-5"}
+    others = set("""
+enhance-video-1.0 flux-3-video flux-3.1-video gemini-omni gemini-omni-1-1 gemini-omni-1-2 grok-imagine-1.0-video
+grok-imagine-video-1.5-beta grok-imagine-video-1.5-official happyhorse-1-1 happyhorse-1.0 happyhorse-1.0-official
+happywan happywan-prime kling-3-0 kling-3-0-turbo kling-4-0 kling-4-0-flash kling-4-5-preview
+kling-v2-6-motion-control kling-v3-motion-control magi-2 minimax-h3 minimax-h3-lite minimax-h3-max muse-video
+muse-video-2 music-video-1-0 pixverse-v6 pixverse-v6-max pixverse-v7 reapi-video-1 seedance-2-5-flash seedance-2-6
+seedance-2-6-flash seedance-2.5-flash-pr doubao-seedance-2.0-eco doubao-seedance-2.0-eco-mini
+doubao-seedance-2.0-face doubao-seedance-2.0-fast-face seedance-2.0-fast-pr seedance-2.0-mini seedance-2.0-mini-pr
+seedance-2.0-pr topaz-video-upscaler veo3.1-fast veo3.1-fast-official veo3.1-lite veo3.1-quality
+veo3.1-quality-official video-background-remover video-background-remover-pro viduq3-pro viduq3-turbo viduq4-preview
+wan3.0-video wan3.0-video-prime
+    """.split())
+    assert set(specs) == seedance | {"magi-2-5"} | others
     assert specs["magi-2-5"].label == "MAGI-2.5 (reAPI)" and not specs["magi-2-5"].draft_mode
     assert set(specs["magi-2-5"].wire_ids) == {"text", "image", "reference"}
     for model in seedance:

@@ -1,0 +1,60 @@
+id = "kling-3-0"
+label = "Kling 3.0 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "kling-3-0"
+mode = "async"
+description = "Kling 3.0 through reAPI."
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+start = "image_urls"
+end = "image_urls"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 6
+min = 3
+max = 15
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+]
+
+[params.mode]
+label = "Mode"
+type = "select"
+default = "pro"
+options = [
+  { value = "std", label = "std" },
+  { value = "pro", label = "pro" },
+  { value = "4K", label = "4K" },
+]
+
+[params.sound]
+label = "Sound"
+type = "boolean"
+default = false
+
+[params.multi_shots]
+label = "Multi Shots"
+type = "boolean"
+default = false

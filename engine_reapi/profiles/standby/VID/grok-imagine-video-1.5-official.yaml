@@ -1,0 +1,13 @@
+platform: reapi
+media_type: video
+endpoint: "grok-imagine-video-1.5-official"
+description: "Grok Imagine Video 1.5 Official (reAPI)"
+parameters:
+  aspect_ratio: "auto"
+  resolution: "480p"
+  duration: 8
+  audio: true
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "kling-v2-6-motion-control"
+description: "Kling Motion Control V2.6 (reAPI)"
+parameters:
+  character_orientation: "image"
+  mode: "std"
+  keep_original_sound: "yes"
+  watermark: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

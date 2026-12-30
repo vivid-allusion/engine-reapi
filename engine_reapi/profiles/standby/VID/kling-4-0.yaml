@@ -1,0 +1,11 @@
+platform: reapi
+media_type: video
+endpoint: "kling-4-0"
+description: "Kling 4.0 (reAPI)"
+parameters:
+  omni_reference_task_type: "auto"
+  resolution: "720p"
+  duration: 5
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

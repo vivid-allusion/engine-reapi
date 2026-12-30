@@ -1,0 +1,14 @@
+platform: reapi
+media_type: video
+endpoint: "wan3.0-video"
+description: "Wan 3.0 (reAPI)"
+parameters:
+  size: "adaptive"
+  resolution: "1080P"
+  duration: 5
+  audio: true
+  watermark: false
+  prompt_extend: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

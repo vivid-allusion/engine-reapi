@@ -1,0 +1,16 @@
+platform: reapi
+media_type: video
+endpoint: "happywan"
+description: "HappyWan (reAPI)"
+parameters:
+  reference_task_type: "auto"
+  resolution: "720P"
+  ratio: "adaptive"
+  duration: 5
+  audio: true
+  return_last_frame: false
+  output_format: "mp4"
+  watermark: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

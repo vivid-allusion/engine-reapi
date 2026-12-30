@@ -1,0 +1,11 @@
+platform: reapi
+media_type: video
+endpoint: "music-video-1-0"
+description: "Music Video 1.0 (reAPI)"
+parameters:
+  aspect_ratio: "16:9"
+  resolution: "540P"
+  add_subtitle: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

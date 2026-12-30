@@ -100,6 +100,7 @@ class EndpointSpec:
     draft_mode: bool = False
     media_hint: str = ""
     wire_ids: dict = field(default_factory=dict)
+    files: dict = field(default_factory=dict)
     known: bool = True
     params: dict = field(default_factory=dict)
     status: str = "experimental"
@@ -263,5 +264,6 @@ def _read_spec(path: Path, category: str) -> EndpointSpec | None:
         draft_mode=bool(general.get("draft_mode", False)),
         media_hint=str(general.get("media_hint") or ""),
         wire_ids=dict(general.get("wire_ids") or {}),
+        files=dict(general.get("files") or {}),
         params=params,
     )

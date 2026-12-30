@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "reapi-video-1"
+description: "reAPI Video 1 (reAPI)"
+parameters:
+  resolution: "768p"
+  aspect_ratio: "16:9"
+  duration: 5
+  prompt_enhancement: "turbo"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

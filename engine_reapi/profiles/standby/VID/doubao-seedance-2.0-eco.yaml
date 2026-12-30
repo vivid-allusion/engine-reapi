@@ -1,0 +1,19 @@
+platform: reapi
+media_type: video
+endpoint: "doubao-seedance-2.0-eco"
+description: "Seedance 2.0 Eco (reAPI)"
+parameters:
+  duration: 5
+  size: "16:9"
+  resolution: "480p"
+  bitrate_mode: "default"
+  generate_audio: false
+  watermark: false
+  return_last_frame: false
+  tools: false
+  fallback: true
+  web_search: false
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

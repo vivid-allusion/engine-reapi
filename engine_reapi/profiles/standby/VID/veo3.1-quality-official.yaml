@@ -1,0 +1,16 @@
+platform: reapi
+media_type: video
+endpoint: "veo3.1-quality-official"
+description: "VEO 3.1 Quality Official (reAPI)"
+parameters:
+  aspect_ratio: "16:9"
+  resolution: "720p"
+  duration: "8"
+  enable_gif: false
+  generate_audio: false
+  person_generation: "allow_adult"
+  resize_mode: "pad"
+  enhance_prompt: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

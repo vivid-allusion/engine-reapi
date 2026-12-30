@@ -1,0 +1,121 @@
+id = "muse-video-2"
+label = "Muse Video 2 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "muse-video-2"
+mode = "async"
+description = "Muse Video 2 through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos", "reference_audios"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+reference_videos = "reference_videos"
+reference_audios = "reference_audios"
+start = "first_frame"
+end = "last_frame"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.generation_type]
+label = "Generation Type"
+type = "select"
+options = [
+  { value = "frame", label = "frame" },
+  { value = "first_frame", label = "first_frame" },
+  { value = "first_last", label = "first_last" },
+  { value = "transition", label = "transition" },
+  { value = "reference", label = "reference" },
+  { value = "r2v", label = "r2v" },
+  { value = "edit", label = "edit" },
+  { value = "video_to_video", label = "video_to_video" },
+  { value = "v2v", label = "v2v" },
+  { value = "extend", label = "extend" },
+]
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "21:9", label = "21:9" },
+  { value = "auto", label = "auto" },
+]
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 10
+min = 4
+max = 30
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "auto", label = "auto" },
+]
+
+[params.output_format]
+label = "Output Format"
+type = "select"
+default = "mp4"
+options = [
+  { value = "mp4", label = "mp4" },
+]
+
+[params.audio]
+label = "Audio"
+type = "boolean"
+default = true
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+
+[params.mute_voice]
+label = "Mute Voice"
+type = "boolean"
+default = false
+
+[params.prompt_policy]
+label = "Prompt Policy"
+type = "select"
+default = "preserve_intent"
+options = [
+  { value = "preserve_intent", label = "preserve_intent" },
+  { value = "strict", label = "strict" },
+  { value = "creative_adaptation", label = "creative_adaptation" },
+]
+
+[params.content_filter]
+label = "Content Filter"
+type = "boolean"
+default = true

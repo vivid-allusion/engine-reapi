@@ -1,0 +1,70 @@
+id = "gemini-omni-1-2"
+label = "Gemini Omni 1.2 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "gemini-omni-1-2"
+mode = "async"
+description = "Gemini Omni 1.2 through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+reference_videos = "video_urls"
+start = "first_frame_image"
+end = "last_frame_image"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.omni_reference_task_type]
+label = "Omni Reference Task Type"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "edit", label = "edit" },
+  { value = "extend", label = "extend" },
+  { value = "reference", label = "reference" },
+  { value = "text_to_video", label = "text_to_video" },
+  { value = "image_to_video", label = "image_to_video" },
+  { value = "reference_to_video", label = "reference_to_video" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "360p", label = "360p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 10
+min = 3
+max = 15
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]

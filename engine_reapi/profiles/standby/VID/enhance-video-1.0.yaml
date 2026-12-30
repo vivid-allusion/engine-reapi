@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "enhance-video-1.0"
+description: "Enhance Video 1.0 (reAPI)"
+parameters:
+  tool_version: "standard"
+  scene: "common"
+  resolution: "1080p"
+  bitrate_level: "medium"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

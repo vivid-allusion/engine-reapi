@@ -1,0 +1,54 @@
+id = "kling-v2-6-motion-control"
+label = "Kling Motion Control V2.6 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "kling-v2-6-motion-control"
+mode = "async"
+description = "Kling Motion Control V2.6 through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_videos"]
+duration_param_name = "duration"
+
+[general.files]
+reference_videos = "video_url"
+start = "image_url"
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.character_orientation]
+label = "Character Orientation"
+type = "select"
+default = "image"
+options = [
+  { value = "image", label = "image" },
+  { value = "video", label = "video" },
+]
+
+[params.mode]
+label = "Mode"
+type = "select"
+default = "std"
+options = [
+  { value = "std", label = "std" },
+  { value = "pro", label = "pro" },
+]
+
+[params.keep_original_sound]
+label = "Keep Original Sound"
+type = "select"
+default = "yes"
+options = [
+  { value = "yes", label = "yes" },
+  { value = "no", label = "no" },
+]
+
+[params.watermark]
+label = "Watermark"
+type = "boolean"
+default = false

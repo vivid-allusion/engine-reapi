@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "gemini-omni-1-2"
+description: "Gemini Omni 1.2 (reAPI)"
+parameters:
+  omni_reference_task_type: "auto"
+  resolution: "720p"
+  duration: 10
+  aspect_ratio: "16:9"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

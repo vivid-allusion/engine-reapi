@@ -1,0 +1,13 @@
+platform: reapi
+media_type: video
+endpoint: "topaz-video-upscaler"
+description: "Topaz Video Upscaler (reAPI)"
+parameters:
+  enhancement_model: "Proteus"
+  upscale_factor: 2
+  H264_output: false
+  ten_bit_output: false
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

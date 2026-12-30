@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "seedance-2-5-flash"
+description: "Seedance 2.5 Flash (reAPI)"
+parameters:
+  resolution: "720p"
+  generate_audio: true
+  omni_reference_task_type: "generate"
+  content_filter: true
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

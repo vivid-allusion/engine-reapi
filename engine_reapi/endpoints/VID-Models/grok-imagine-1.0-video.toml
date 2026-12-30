@@ -1,0 +1,50 @@
+id = "grok-imagine-1.0-video"
+label = "Grok Imagine 1.0 Video (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "grok-imagine-1.0-video"
+mode = "async"
+description = "Grok Imagine 1.0 Video through reAPI."
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+start = "image_urls"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.size]
+label = "Size"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+]
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 6
+min = 6
+max = 30
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "480p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]

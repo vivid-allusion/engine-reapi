@@ -1,0 +1,15 @@
+platform: reapi
+media_type: video
+endpoint: "pixverse-v6"
+description: "Pixverse v6 (reAPI)"
+parameters:
+  resolution: "540p"
+  duration: 5
+  size: "16:9"
+  audio: false
+  watermark: false
+  motion_mode: "normal"
+  generate_multi_clip_switch: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

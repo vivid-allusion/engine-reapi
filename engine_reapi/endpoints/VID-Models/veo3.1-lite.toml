@@ -1,0 +1,98 @@
+id = "veo3.1-lite"
+label = "VEO 3.1 Lite (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "veo3.1-lite"
+mode = "async"
+description = "VEO 3.1 Lite through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+start = "image_urls"
+end = "last_frame_image"
+start_with_end = "first_frame_image"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = "8"
+options = [
+  { value = "4", label = "4" },
+  { value = "6", label = "6" },
+  { value = "8", label = "8" },
+]
+
+[params.generation_type]
+label = "Generation Type"
+type = "select"
+options = [
+  { value = "frame", label = "frame" },
+  { value = "reference", label = "reference" },
+]
+
+[params.enable_gif]
+label = "Enable Gif"
+type = "boolean"
+default = false
+
+[params.seed]
+label = "Seed"
+type = "integer"
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = false
+
+[params.person_generation]
+label = "Person Generation"
+type = "select"
+default = "allow_adult"
+options = [
+  { value = "allow_adult", label = "allow_adult" },
+  { value = "disallow", label = "disallow" },
+]
+
+[params.resize_mode]
+label = "Resize Mode"
+type = "select"
+default = "pad"
+options = [
+  { value = "pad", label = "pad" },
+  { value = "crop", label = "crop" },
+]
+
+[params.enhance_prompt]
+label = "Enhance Prompt"
+type = "boolean"
+default = true

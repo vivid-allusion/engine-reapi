@@ -1,0 +1,13 @@
+platform: reapi
+media_type: video
+endpoint: "happyhorse-1.0-official"
+description: "Happy Horse 1.0 Official (reAPI)"
+parameters:
+  audio_setting: "auto"
+  resolution: "1080P"
+  size: "16:9"
+  duration: 5
+  watermark: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

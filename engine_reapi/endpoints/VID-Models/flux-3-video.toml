@@ -1,0 +1,86 @@
+id = "flux-3-video"
+label = "FLUX 3 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "flux-3-video"
+mode = "async"
+description = "FLUX 3 through reAPI."
+
+[general]
+kind = "video"
+prompt = "required"
+slots = ["reference_images", "reference_videos"]
+duration_param_name = "duration"
+
+[general.files]
+reference_images = "image_urls"
+reference_videos = "video_url"
+start = "image_urls"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 5
+max = 20
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "hd"
+options = [
+  { value = "hd", label = "hd" },
+  { value = "fhd", label = "fhd" },
+]
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "2:1", label = "2:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.audio]
+label = "Audio"
+type = "boolean"
+default = true
+
+[params.draft]
+label = "Draft"
+type = "boolean"
+default = false
+
+[params.safety_tolerance]
+label = "Safety Tolerance"
+type = "integer"
+default = 2
+min = 0
+max = 2
+
+[params.mode]
+label = "Mode"
+type = "select"
+default = "t2v"
+options = [
+  { value = "t2v", label = "t2v" },
+  { value = "i2v", label = "i2v" },
+  { value = "v2v", label = "v2v" },
+]

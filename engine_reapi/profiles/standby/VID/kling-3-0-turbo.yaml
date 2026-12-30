@@ -1,0 +1,12 @@
+platform: reapi
+media_type: video
+endpoint: "kling-3-0-turbo"
+description: "Kling 3.0 Turbo (reAPI)"
+parameters:
+  resolution: "720p"
+  duration: 5
+  aspect_ratio: "16:9"
+  watermark: false
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

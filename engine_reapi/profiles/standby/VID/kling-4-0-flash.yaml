@@ -1,0 +1,11 @@
+platform: reapi
+media_type: video
+endpoint: "kling-4-0-flash"
+description: "Kling 4.0 Flash (reAPI)"
+parameters:
+  keep_original_sound: false
+  resolution: "720p"
+  duration: 5
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,11 @@
+platform: reapi
+media_type: video
+endpoint: "grok-imagine-1.0-video"
+description: "Grok Imagine 1.0 Video (reAPI)"
+parameters:
+  size: "16:9"
+  duration: 6
+  quality: "480p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration
