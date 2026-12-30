@@ -106,6 +106,10 @@ _SLOT_FIELDS = {
 
 def _add_media(payload: dict, profile: dict, spec: EndpointSpec, item: InputFile) -> None:
     urls = list(item.reference_urls)
+    refs = {slot: list(u) for slot, u in (item.references or {}).items() if u}
+    if spec.wire_ids:
+        _add_media_by_wire_id(payload, spec, item, urls, refs)
+        return
     if len(urls) > 2:
         raise EngineError(
             f"{spec.model} takes a start and an end picture; {item.path.name} carries {len(urls)} links"
@@ -116,6 +120,27 @@ def _add_media(payload: dict, profile: dict, spec: EndpointSpec, item: InputFile
     for slot, slot_urls in (item.references or {}).items():
         if slot_urls:
             payload[_SLOT_FIELDS.get(slot, slot)] = list(slot_urls)
+
+
+def _add_media_by_wire_id(
+    payload: dict, spec: EndpointSpec, item: InputFile, urls: list, refs: dict
+) -> None:
+    """A model with one reAPI id per way of working: send the id that fits the file."""
+    if len(urls) > 2:
+        raise EngineError(
+            f"{spec.model} takes a start and an end picture; {item.path.name} carries {len(urls)} links"
+        )
+    if urls and refs:
+        raise EngineError(
+            f"{spec.model} cannot take a start picture together with references; "
+            f"{item.path.name} has both — keep the start picture or the references"
+        )
+    way = "image" if urls else "reference" if refs else "text"
+    payload["model"] = spec.wire_ids[way]
+    if urls:
+        payload["image_urls"] = urls
+    for slot, slot_urls in refs.items():
+        payload[_SLOT_FIELDS.get(slot, slot)] = slot_urls
 
 
 def _add_duration(

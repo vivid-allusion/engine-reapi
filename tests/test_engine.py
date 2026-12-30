@@ -57,6 +57,31 @@ def test_start_and_end_frame_then_reference_slots(tmp_path, monkeypatch):
         ["i.png"], ["v.mp4"], ["s.mp3"])
 
 
+def test_magi_sends_the_model_id_that_fits_the_file(tmp_path, monkeypatch):
+    def sent(params=None, **kw):
+        out, fake = run("magi-2-5", params or {}, item(tmp_path, **kw), tmp_path, monkeypatch)
+        assert out[0].status == "ok"
+        return fake.posts[0]
+
+    body = sent({"duration": "30", "generate_audio": "false", "seed": "7"})
+    assert body == {"model": "magi-2-5-text-to-video", "prompt": "a fox", "duration": 30,
+                    "generate_audio": False, "seed": 7}
+    body = sent(reference_urls=["a.png", "b.png"], references={"reference_images": []})
+    assert (body["model"], body["image_urls"]) == ("magi-2-5-image-to-video", ["a.png", "b.png"])
+    assert "image_with_roles" not in body
+    refs = {"reference_images": ["i.png"], "reference_videos": ["v.mp4"], "reference_audios": ["s.mp3"]}
+    body = sent(references=refs)
+    assert body["model"] == "magi-2-5-reference-to-video"
+    assert (body["image_urls"], body["video_urls"], body["audio_urls"]) == (["i.png"], ["v.mp4"], ["s.mp3"])
+
+
+def test_magi_refuses_a_start_picture_together_with_references(tmp_path, monkeypatch):
+    out, fake = run("magi-2-5", {}, item(tmp_path, reference_urls=["a.png"],
+                    references={"reference_images": ["i.png"]}), tmp_path, monkeypatch)
+    assert out[0].status != "ok" and fake.posts == []
+    assert "start picture" in out[0].error_msg and "references" in out[0].error_msg
+
+
 def test_a_draft_is_stamped_and_its_final_sends_only_what_reapi_allows(tmp_path, monkeypatch):
     out, fake = run("seedance-2.5-pr", {"draft": True, "resolution": "720p"}, item(tmp_path),
                     tmp_path, monkeypatch)

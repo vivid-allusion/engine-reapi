@@ -1,0 +1,71 @@
+id = "magi-2-5"
+label = "MAGI-2.5 (reAPI)"
+category = "VID"
+platform = "reapi"
+endpoint = "magi-2-5"
+mode = "async"
+description = "MAGI-2.5 through reAPI: video from a prompt, a start (and end) picture, or reference pictures, clips and sounds, with synchronised audio, 4-30 s."
+
+[general]
+kind = "video"
+prompt = "optional"
+slots = ["reference_images", "reference_videos", "reference_audios"]
+duration_param_name = "duration"
+
+# reAPI's model id for each way of working; the engine picks one from what the file carries.
+[general.wire_ids]
+text = "magi-2-5-text-to-video"
+image = "magi-2-5-image-to-video"
+reference = "magi-2-5-reference-to-video"
+
+[params.reference_images]
+label = "Reference images"
+type = "text"
+list = true
+
+[params.reference_videos]
+label = "Reference videos"
+type = "text"
+list = true
+
+[params.reference_audios]
+label = "Reference audios"
+type = "text"
+list = true
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 4
+max = 30
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "1080p"
+options = [
+  { value = "1080p", label = "1080p" },
+]
+
+[params.aspect_ratio]
+label = "Aspect Ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "21:9", label = "21:9" },
+]
+
+[params.generate_audio]
+label = "Generate Audio"
+type = "boolean"
+default = true
+
+[params.seed]
+label = "Seed"
+type = "integer"

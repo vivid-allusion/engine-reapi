@@ -99,6 +99,7 @@ class EndpointSpec:
     prompt_mode: str = "required"
     draft_mode: bool = False
     media_hint: str = ""
+    wire_ids: dict = field(default_factory=dict)
     known: bool = True
     params: dict = field(default_factory=dict)
     status: str = "experimental"
@@ -261,5 +262,6 @@ def _read_spec(path: Path, category: str) -> EndpointSpec | None:
         prompt_mode=str(general.get("prompt") or "required"),
         draft_mode=bool(general.get("draft_mode", False)),
         media_hint=str(general.get("media_hint") or ""),
+        wire_ids=dict(general.get("wire_ids") or {}),
         params=params,
     )
